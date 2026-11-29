@@ -95,6 +95,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#1f4b39,#102a20 70%);backgrou
 .refl h3,.act h3{margin:0 0 6px;font:700 13px/1.2 var(--sans);color:var(--g1)}
 .refl p{margin:0;font-size:calc(16px*var(--fz));line-height:1.6}
 .refl .q{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:calc(17px*var(--fz));color:var(--red)}
+.pray{display:flex;gap:14px;align-items:flex-start;background:#f3eef8;border:1px solid #c9b6dd;border-radius:16px;padding:14px 18px;margin-bottom:12px}.pray .pi{flex:none;width:40px;height:40px;border-radius:50%;background:#5b3a78;display:grid;place-items:center;font-size:20px}.pray h3{margin:0 0 4px;font:700 13px/1.2 var(--sans);color:#5b3a78}.pray p{margin:0;font-family:var(--serif);font-style:italic;font-size:calc(17.5px*var(--fz));line-height:1.5;color:#2a1a3a}
 .act{border:1px solid rgba(212,175,55,.55);background:#fbf4de;border-radius:16px;padding:14px 18px;margin-bottom:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:8px}
 .chip.c{background:var(--red);color:var(--cream)}
@@ -212,6 +213,7 @@ footer{text-align:center;padding:20px max(4vw,16px) 36px;max-width:820px;margin:
     <div class="mhead"><div class="mil" id="mil"></div><div><h2 id="mt"></h2><small id="ms"></small><span class="mplace" id="mpl"></span><span class="daytype" id="mdt"></span></div></div>
     <div class="verse"><span class="vk"><span>Evangelio del día</span><span id="mref"></span></span><p id="mv"></p><cite id="mr"></cite><br><a class="read" id="mlink" href="#" target="_blank" rel="noopener">Leer el evangelio completo ↗</a></div>
     <div class="refl"><h3>Para reflexionar</h3><p id="mrf"></p><p class="q" id="mq"></p></div>
+    <div class="pray"><span class="pi" aria-hidden="true">🙏</span><div><h3>Para rezar</h3><p id="mo"></p></div></div>
     <div class="act"><h3>Acción del día</h3><span class="chip" id="mc"></span><p id="ma"></p></div>
     <div class="diary"><label for="mnote">Mi diario<small>Escribe tu respuesta o tu oración. Solo la ves tú: se guarda en este dispositivo.</small></label><textarea id="mnote" placeholder="Hoy, ante este evangelio…"></textarea><div class="sv" id="msv" aria-live="polite"></div></div>
     <div class="btns">
@@ -396,6 +398,7 @@ const D=[
 ];
 
 const N=D.length;
+const PRAY=["Señor, despierta mi corazón. Que este Adviento no se me pase entre prisas y sepa reconocerte en cada alumno que llama a mi puerta.", "Jesús, tú me llamaste a esta tarea de educar. Hoy vuelvo a decirte sí: aquí tienes mis redes y mis manos.", "Padre, gracias por mis alumnos, en quienes te revelas. Dame un corazón sencillo para aprender de ellos.", "Jesús, dame tu mirada compasiva para que no despida a nadie. Multiplica lo poco que tengo para darles.", "Señor, sé tú la roca de mi vida y de mi trabajo. Que mi alegría tenga cimientos en ti.", "Sí, Señor, creo que puedes hacerlo. Aumenta mi fe y la de mis compañeros, y abre nuestros ojos para ver crecer a nuestros alumnos.", "Jesús, me pongo ante ti con mi cansancio. Mírame con compasión y dame tu descanso, para volver a dar gratis lo que gratis he recibido.", "Señor, quiero prepararte el camino. Ayúdame a allanar lo que en mi aula y en mi corazón te impide llegar.", "Gracias, Señor, por quienes me acercaron a ti cuando no podía caminar solo. Que yo también sepa llevar a otros hasta tu presencia.", "Dios te salve, María, llena de gracia. Como Don Bosco con Bartolomé Garelli, pongo en tus manos al alumno que más necesita sentirse acogido.", "Jesús, manso y humilde de corazón, enséñame a llevar tu yugo con suavidad. Que en mi aula se respire tu descanso.", "Señor, tú ves grande al más pequeño. Ayúdame a mirar así a cada alumno, más allá de sus notas.", "Señor, líbrame de la queja. Abre mis ojos para agradecer el bien que tantos hacen cada día en mi colegio.", "Señor, que no pases por mi aula sin que te reconozca. Enséñame a verte en lo pequeño de cada día.", "Señor, no soy la luz, pero quiero ser testigo de ella. Llena de tu alegría mi trabajo y mi trato con los compañeros.", "Señor, que mi autoridad nazca de ti y no de mi cargo. En este silencio, renueva mi vocación de educador.", "Padre, gracias por los alumnos que empiezan diciendo «no». Dame paciencia y esperanza para esperar su «sí».", "Jesús, que mis manos hablen de ti. Hazme disponible para el compañero que más lo necesita en estos días.", "Señor, tú entras en historias reales. Ayúdame a respetar y acoger la historia que cada alumno trae a clase.", "San José, enséñame a acoger como tú acogiste a María y a Jesús. Que las familias de mis alumnos se sientan escuchadas.", "Señor, no quiero dejar de rezar por mis alumnos. Recibe la oración que hoy pongo a tus pies, figura a figura.", "María, enséñame a decir «hágase». Pongo en tus manos mi última semana de clase con mis alumnos.", "Jesús, que como María lleve hoy tu alegría a mi aula. Que mis alumnos noten que estás cerca.", "Proclama mi alma la grandeza del Señor por este trimestre, por mis compañeros y por mis alumnos. Gracias por todo lo que has hecho a través de mi pequeñez.", "Señor, pongo en tu mano a cada uno de mis alumnos, nombre a nombre. Cuida tú de lo que llegarán a ser.", "Ven, Señor Jesús. Ilumina esta noche mi casa y la de cada familia del colegio.", "Jesús, bienvenido. Gracias por quedarte entre nosotros. Que mi vida y mi colegio sean siempre tu casa."];
 const ROM=['','I','II','III','IV'];
 const WD=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const MES=['','','','','','','','','','','noviembre','diciembre'];
@@ -659,6 +662,7 @@ function fillModal(){
   $('mrf').textContent=x.r;$('mq').textContent=x.q;
   const ch=$('mc');ch.className='chip '+x.cat;ch.textContent=CAT[x.cat];
   $('ma').textContent=x.a;
+  $('mo').textContent=PRAY[cur];
   $('mnote').value=S.notes[cur]||'';$('msv').textContent='';
   const b=$('bok');b.classList.toggle('is',dn);
   b.textContent=dn?'⭐ Acción realizada · Pulsa para desmarcar':'✓ Marcar acción como realizada';
@@ -710,7 +714,7 @@ $('bok').onclick=()=>{
 $('bsh').onclick=async()=>{
   const x=D[cur];
   const head=x.t==='dom'?`Domingo ${ROM[x.w]} de Adviento`:`${wd(x)} ${x.d} de ${MES[x.m]}`;
-  const txt=`🌟 *Con Don Bosco hacia Belén* · ${head}\n📍 Etapa ${cur+1}: ${PL[POF[cur]].n}\n\n📖 *Evangelio (${x.ref})*\n_${x.k}_ (${x.kr})\n\n🕯️ ${x.r}\n❓ _${x.q}_\n\n✨ *${CAT[x.cat]}:* ${x.a}\n\n#AdvientoSalesiano`;
+  const txt=`🌟 *Con Don Bosco hacia Belén* · ${head}\n📍 Etapa ${cur+1}: ${PL[POF[cur]].n}\n\n📖 *Evangelio (${x.ref})*\n_${x.k}_ (${x.kr})\n\n🕯️ ${x.r}\n❓ _${x.q}_\n\n🙏 _${PRAY[cur]}_\n\n✨ *${CAT[x.cat]}:* ${x.a}\n\n#AdvientoSalesiano`;
   let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
     try{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}
